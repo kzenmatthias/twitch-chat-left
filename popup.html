@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <meta charset="utf-8" />
+    <title>Twitch Chat Position</title>
     <style>
       body {
         width: 220px;
@@ -42,6 +44,11 @@
         cursor: pointer;
         transition: all 0.15s;
       }
+      button:focus-visible,
+      .switch input:focus-visible {
+        outline: 2px solid #efeff1;
+        outline-offset: 2px;
+      }
       button:hover {
         background: #323238;
       }
@@ -67,7 +74,7 @@
         width: 34px;
         height: 20px;
         border-radius: 10px;
-        background: #3a3a3d;
+        background: #6f6f76;
         position: relative;
         cursor: pointer;
         transition: background 0.15s;
@@ -96,6 +103,13 @@
         color: #8a8a90;
         line-height: 1.4;
       }
+      @media (prefers-reduced-motion: reduce) {
+        button,
+        .switch input,
+        .switch input::after {
+          transition: none;
+        }
+      }
     </style>
   </head>
   <body>
@@ -108,10 +122,14 @@
 
     <h2 class="sub">Channel points</h2>
     <label class="switch">
-      <input type="checkbox" id="auto-claim" />
+      <input
+        type="checkbox"
+        id="auto-claim"
+        aria-describedby="auto-claim-hint"
+      />
       <span>Auto-claim bonus</span>
     </label>
-    <div class="hint">
+    <div class="hint" id="auto-claim-hint">
       Clicks the green claim button after a random 5–25s delay.
     </div>
 

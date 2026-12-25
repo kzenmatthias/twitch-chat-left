@@ -1,5 +1,16 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+
+- Popup: declares its encoding, so the checkmark and the dash in "5–25s" cannot show up as garbled characters
+- Popup: clear keyboard focus, a more visible switch when auto-claim is off, the explanation is tied to the switch for screen readers, and no transitions with reduced motion
+
+### Changed
+
+- Updated the development dependencies
+
 ## [1.4.0] - 2026-10-05
 
 ### Fixed
